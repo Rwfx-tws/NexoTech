@@ -562,3 +562,243 @@ main .cards > div:hover {
     font-size: 1rem;
     line-height: 1.6;
 }
+
+/* ==========================================================
+   CONTATO E ORÇAMENTO
+   ========================================================== */
+.contato-orcamento {
+    --altura-label: calc(0.8rem * 1.2 + 6px); /* altura de cada label (usada para alinhar o fieldset) */
+ 
+    width: min(1200px, calc(100% - 48px));
+    margin: 0 auto 96px;
+    padding: 40px;
+    background-color: var(--cor-primaria);
+    border-radius: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.1fr);
+    column-gap: 56px;
+    align-items: center;
+}
+ 
+/* ==========================================================
+   COLUNA ESQUERDA (contato)
+   ========================================================== */
+.contato {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+ 
+/* <span>CONTATO E ORÇAMENTO</span> (sem classe; ideal: class="ctt-tag") */
+.ctt-cabecalho > span,
+.ctt-tag {
+    display: block;
+    color: var(--cor-destaque);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+ 
+.contato-title {
+    color: #fff;
+    font-size: clamp(2rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+}
+ 
+.contato-description {
+    color: var(--cor-fundo-principal);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+ 
+/* caixa do telefone */
+.ctt-telefone {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(245, 247, 250, 0.25);
+    border-radius: 12px;
+    padding: 16px 20px;
+}
+ 
+.ctt-telefone > p:first-child {
+    color: var(--cor-fundo-principal);
+    font-size: 0.85rem;
+}
+ 
+.telefone {
+    display: block;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 4px 0;
+}
+ 
+.ctt-telefone > p:last-child {
+    color: rgba(245, 247, 250, 0.7);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+ 
+/* ==========================================================
+   COLUNA DIREITA (formulário)
+   ========================================================== */
+.ctt-formulario {
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 24px 24px 28px;
+}
+ 
+.ctt-formulario-title {
+    color: var(--cor-primaria);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+ 
+/* 2 colunas: Nome | Telefone, Endereço | Aparelho, Problema | Imagens */
+.formulario-orcamento form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 16px;
+}
+ 
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+ 
+.formulario-label {
+    display: block;
+    color: var(--cor-primaria);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+ 
+/* inputs e textarea */
+.campo-formulario input[type="text"],
+.campo-formulario input[type="tel"],
+.campo-formulario textarea {
+    flex: 1;
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 12px;
+    background-color: var(--cor-fundo-principal);
+    border: 1px solid #e1e6ec;
+    border-radius: 6px;
+    color: var(--cor-primaria);
+    font-family: inherit;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+ 
+.campo-formulario textarea {
+    min-height: 72px;
+    resize: none;
+}
+ 
+.campo-formulario input::placeholder,
+.campo-formulario textarea::placeholder {
+    color: var(--cor-texto-secundario);
+}
+ 
+.campo-formulario input[type="text"]:focus,
+.campo-formulario input[type="tel"]:focus,
+.campo-formulario textarea:focus {
+    outline: none;
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.18);
+}
+ 
+/* ===== Aparelho (fieldset com radios) ===== */
+fieldset.campo-formulario {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: center;
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 8px;
+    margin-top: var(--altura-label);   /* abre espaço para a legend, que fica acima da caixa */
+    padding: 8px 12px;
+    background-color: var(--cor-fundo-principal);
+    border: 1px solid #e1e6ec;
+    border-radius: 6px;
+}
+ 
+/* legend funciona como o label "Aparelho" acima da caixa */
+fieldset.campo-formulario legend {
+    position: absolute;
+    top: calc(-1 * var(--altura-label));
+    left: 0;
+    padding: 0;
+    color: var(--cor-primaria);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+ 
+/* radio estilizado como quadradinho */
+fieldset.campo-formulario input[type="radio"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    background-color: #dde4ec;
+    border: 1px solid #c9d2dc;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+ 
+fieldset.campo-formulario input[type="radio"]:checked {
+    background-color: var(--cor-destaque);
+    border-color: var(--cor-destaque);
+    box-shadow: inset 0 0 0 3px var(--cor-fundo-principal);
+}
+ 
+fieldset.campo-formulario input[type="radio"]:focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+ 
+fieldset.campo-formulario .formulario-label {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+ 
+ 
+/* ===== Botão enviar ===== */
+.btn-enviar {
+    grid-column: 1 / -1;
+    justify-self: center;
+    height: 48px;
+    padding: 0 28px;
+    margin-top: 4px;
+    background-color: var(--cor-destaque);
+    color: var(--cor-primaria);
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+ 
+.btn-enviar:hover {
+    background-color: var(--cor-destaque-hover);
+    transform: translateY(-1px);
+}

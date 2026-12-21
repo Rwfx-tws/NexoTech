@@ -152,27 +152,100 @@
 
         </section>
 
-        <section class="contato">
+        <section class="contato-orcamento">
 
-            <div class="ctt-cabecalho">
-                <span>CONTATO E ORÇAMENTO</span>
-                <h2 class="contato-title">Conte o que aconteceu com seu computador.</h2>
-                <p class="contato-description">Informe sua região e descreva o problema do seu notebook ou PC para pedir um orçamento.</p>
-            </div>
-
-            <div class="ctt-telefone">
-                <p>Telefone de atendimento</p>
-                <span class="telefone">(19) 98200-3989</span>
-                <p>para contato via WhatsApp. O atendimento é de segunda a sexta-feira, das 9h às 18h.</p>
-            </div>
-
+            <section class="contato">
+                
+                <div class="ctt-cabecalho">
+                    <span>CONTATO E ORÇAMENTO</span>
+                    <h2 class="contato-title">Conte o que aconteceu com seu computador.</h2>
+                    <p class="contato-description">Informe sua região e descreva o problema do seu notebook ou PC para pedir um orçamento.</p>
+                </div>
+                
+                <div class="ctt-telefone">
+                    <p>Telefone de atendimento</p>
+                    <span class="telefone">(19) 98200-3989</span>
+                    <p>para contato via WhatsApp. O atendimento é de segunda a sexta-feira, das 9h às 18h.</p>
+                </div>
+                
+                
+            </section>
+            
+            
             <section class="ctt-formulario">
-
+            
                 <h2 class="ctt-formulario-title">Solicitar orçamento</h2>
+                
+                <div class="formulario-orcamento">
+
+                    <form action="#" method="post">
+                        <div class="campo-formulario">
+                            <label for="nome" class="formulario-label">Nome:</label>
+                            <input type="text" id="nome" name="nome" required placeholder="Seu nome">
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="telefone" class="formulario-label">Telefone com DDD</label>
+                            <input type="tel" id="telefone" name="telefone" required placeholder="(00) 00000-0000">
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="endereco" class="formulario-label">Endereço</label>
+                            <input type="text" id="endereco" name="endereco" required placeholder="Onde você precisa de atendimento?">
+                        </div>
+
+                        <fieldset class="campo-formulario">
+                            <legend>Tipo de equipamento</legend>
+
+                            <input type="radio" id="PC" name="aparelho" value="pc" required>
+                            <label for="PC" class="formulario-label">PC (computador)</label>
+
+                            <input type="radio" id="notebook" name="aparelho" value="notebook">
+                            <label for="notebook" class="formulario-label">Notebook</label>
+                        </fieldset>
+
+                        <div class="campo-formulario">
+                            <label for="problema" class="formulario-label">O que aconteceu?</label>
+                            <textarea
+                                id="problema"
+                                name="problema"
+                                required
+                                placeholder="Conte qual é o equipamento e o problema que percebeu."
+                                rows="5"
+                                cols="40"
+                            ></textarea>
+                        </div>
+
+                        <div class="campo-formulario-upload-image">
+                            <label for="foto-equipamento" class="formulario-label"> Anexar imagens(opcional) 
+
+                                <div class="upload-icon">
+                                    <img src="imagens/Foto.svg" alt="upload icon" class="upload-icon-image">
+                                </div>
+
+                                <div class="campo-formulario-upload-image-textos">
+                                    <span class="upload-titulo">Anexar imagens</span>
+                                    <span class="upload-subtitulo">Adicione fotos do equipamento.</span>
+                                </div>
+
+                            </label>
+                            <input
+                                type="file"
+                                id="foto-equipamento"
+                                name="foto-equipamento"
+                                accept="image/jpeg,image/png,image/webp"
+                                multiple 
+                                hidden
+                            >
+                        </div>
+
+                        <button type="submit" class="btn-enviar">Enviar Solicitação</button>
+
+                    </form>
+
+                </div>
             </section>
         </section>
-
-
     </main>
     
 </body>
