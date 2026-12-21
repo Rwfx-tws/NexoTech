@@ -1,0 +1,564 @@
+
+:root {
+    
+    --cor-primaria: #0B2545;
+    --cor-destaque: #FF7A1A;
+
+    --cor-fundo-principal: #F5F7FA;
+
+    --cor-texto-secundario: #5C6B7A;
+    --cor-destaque-hover: #e86a0c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+body {
+    font-family: "Inter", sans-serif;
+    background-color: var(--cor-fundo-principal);
+}
+
+header{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background-image: url('imagens/Herobackground.png');
+    min-height: 100vh;
+    background-size: cover;       
+    background-position: center;  
+    background-repeat: no-repeat;
+
+}
+
+
+/* ===== Reset básico ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.header-content {
+    max-width: auto;
+    margin: 0 auto;
+    margin-left: 90px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    position: fixed;
+    z-index: 10;
+}
+
+/* ===== Logo ===== */
+.logo-slogan {
+    display: flex;
+    align-items: center;
+}
+
+.logo-slogan a {
+    display: inline-flex;
+}
+
+.logo {
+    height: 48px;
+    width: auto;
+    display: block;
+}
+
+/* ===== Navegação ===== */
+.nav-principal {
+    display: flex;
+    align-items: center;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-list li {
+    display: flex;
+    align-items: center;
+}
+
+/* links */
+.nav-link {
+    color: var(--cor-fundo-principal);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--cor-destaque);
+}
+
+/* item ativo (Início) */
+.nav-itens .nav-link {
+    color: var(--cor-destaque);
+}
+
+/* divisória vertical antes do botão */
+.nav-list li:last-child {
+    padding-left: 32px;
+    border-left: 1px solid var(--cor-texto-secundario);
+}
+
+/* botão "Solicitar orçamento" */
+.btn-orcamento {
+    display: inline-block;
+    background-color: var(--cor-destaque);
+    color: var(--cor-primaria);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 12px 20px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-orcamento:hover {
+    background-color: var(--cor-destaque-hover);
+    transform: translateY(-2px);
+}
+
+/* ===== Hero Section ===== */
+.hero-content > p {
+    font-size: 14px;
+}
+
+.hero-title {
+    font-size: 72px;
+}
+
+.hero-title > span {
+    size:72px;
+    color:var(--cor-destaque);
+}
+
+/* Degradê azul na ESQUERDA (camada própria, não depende do background do header) */
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(11, 37, 69, 0.95) 0%,
+        rgba(11, 37, 69, 0.85) 30%,
+        rgba(11, 37, 69, 0.45) 60%,
+        rgba(11, 37, 69, 0) 100%
+    );
+    pointer-events: none;
+}
+
+/* Degradê na base, para a transição com o fundo claro da página */
+header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 140px;
+    z-index: 0;
+    background: linear-gradient(to bottom, rgba(245, 247, 250, 0) 0%, var(--cor-fundo-principal) 100%);
+    pointer-events: none;
+}
+
+/* navbar e hero ficam acima dos degradês */
+header > section {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== Hero ===== */
+.hero {
+    flex: 1;                 /* ocupa o resto da altura do header */
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 24px 200px; /* 80px em cima compensa a navbar fixa */
+    display: flex;
+    align-items: center;
+}
+
+/* Conteúdo em linha com quebra: textos ocupam a linha toda, botões ficam lado a lado */
+/* Grid: textos ocupam a linha toda (grid-column: 1 / -1), botões ficam lado a lado */
+.hero-content {
+    max-width: 640px;
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    justify-items: start;
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 16px;
+}
+
+.hero-content > p,
+.hero-title {
+    grid-column: 1 / -1;
+}
+
+/* "ASSISTÊNCIA TÉCNICA" (ideal: class="hero-tag") */
+.hero-content > p:first-child,
+.hero-tag {
+    color: var(--cor-fundo-principal);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: -4px;
+}
+
+.hero-title {
+    color: #fff;
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-transform: none;
+}
+
+.hero-title span {
+    color: var(--cor-destaque);
+}
+
+.hero-description {
+    color: var(--cor-fundo-principal);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 440px;
+    margin-bottom: 16px;
+}
+
+/* ===== Botões ===== */
+.btn-orcamento,
+.hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-orcamento {
+    background-color: var(--cor-destaque);
+    color: var(--cor-fundo-principal);
+    border: 1px solid var(--cor-destaque);
+}
+
+.btn-orcamento:hover {
+    background-color: var(--cor-destaque-hover);
+    border-color: var(--cor-destaque-hover);
+    transform: translateY(-1px);
+}
+
+.hero-btn {
+    background-color: rgba(11, 37, 69, 0.6);
+    color: var(--cor-fundo-principal);
+    border: 1px solid var(--cor-fundo-principal);
+}
+
+.hero-btn:hover {
+    background-color: var(--cor-fundo-principal);
+    color: var(--cor-primaria);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================
+   CARDS DE SERVIÇOS
+   ========================================================== */
+main .cards {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: -100px auto 0;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+/* card1, card2, card3, card4 */
+main .cards > div {
+    background-color: var(--cor-fundo-principal);
+    border: 1px solid var(--cor-texto-secundario);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 12px 24px rgba(11, 37, 69, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+main .cards > div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(11, 37, 69, 0.25);
+}
+
+.card-image {
+    display: block;
+    width: 43px;
+    height: 43px;
+    padding: 10px;
+    margin-bottom: 16px;
+    background-color: var(--cor-destaque);
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.card-title {
+    color: var(--cor-primaria);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.card-description {
+    color: var(--cor-texto-secundario);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* ==========================================================
+   COMO FUNCIONA
+   ========================================================== */
+.como-funciona {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 128px 24px 96px;
+}
+
+/* ===== Cabeçalho (tag + título à esquerda, descrição à direita) ===== */
+.como-funciona-cabecalho {
+    display: grid;
+    grid-template-columns: 1fr minmax(280px, 430px);
+    column-gap: 48px;
+    align-items: start;
+    margin-bottom: 40px;
+}
+
+/* "COMO FUNCIONA" (p sem classe; ideal: class="como-funciona-tag") */
+.como-funciona-cabecalho > p:first-child,
+.como-funciona-tag {
+    grid-column: 1;
+    color: var(--cor-primaria);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.como-funciona-titulo-principal {
+    grid-column: 1;
+    color: var(--cor-primaria);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    max-width: 520px;
+}
+
+.como-funciona-descricao {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    color: var(--cor-texto-secundario);
+    font-size: 1rem;
+    line-height: 1.6;
+    padding-top: 4px;
+}
+
+/* ===== Cards dos passos ===== */
+.como-funciona-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* cm-fc-card1, cm-fc-card2, cm-fc-card3 */
+.como-funciona-cards > div {
+    background-color: var(--cor-fundo-principal);
+    border: 1px solid var(--cor-texto-secundario);
+    border-radius: 12px;
+    padding: 30px;
+    padding-bottom: 40px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.como-funciona-cards > div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(11, 37, 69, 0.12);
+}
+
+.como-funciona-cards .card-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 43px;
+    height: 36px;
+    padding: 0 10px;
+    margin-bottom: 20px;
+    background-color: var(--cor-destaque);
+    color: #000000;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+.como-funciona-cards .card-title {
+    color: var(--cor-primaria);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.como-funciona-cards .card-description {
+    color: var(--cor-texto-secundario);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+/* ===== Banner "Seu computador precisa de uma mão?" ===== */
+.cm-fc-banner {
+    margin-top: 24px;
+    background-color: var(--cor-primaria);
+    border-radius: 8px;
+    padding: 28px 32px;
+}
+
+.banner-content {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 24px;
+    row-gap: 4px;
+    align-items: center;
+}
+
+.banner-title {
+    grid-column: 1;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.banner-description {
+    grid-column: 1;
+    color: var(--cor-fundo-principal);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.banner-content .btn-orcamento {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    height: 40px;
+    padding: 0 20px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+/* ==========================================================
+   DÚVIDAS FREQUENTES
+   ========================================================== */
+.duvidas-frequentes {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 24px 96px; /* o espaço de cima soma com o padding-bottom de .como-funciona */
+}
+
+/* ===== Cabeçalho (tag + título à esquerda, descrição à direita) ===== */
+.dvd-feq-cabecalho {
+    display: grid;
+    grid-template-columns: 1fr minmax(280px, 430px);
+    column-gap: 48px;
+    align-items: start;
+    margin-bottom: 40px;
+}
+
+/* <span>DÚVIDAS FREQUENTES</span> (sem classe; ideal: class="dvd-freq-tag") */
+.dvd-feq-cabecalho > span,
+.dvd-freq-tag {
+    grid-column: 1;
+    display: block;
+    color: var(--cor-primaria);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.dvd-freq-title {
+    grid-column: 1;
+    color: var(--cor-primaria);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.dvd-freq-description {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    color: var(--cor-texto-secundario);
+    font-size: 1rem;
+    line-height: 1.6;
+    padding-top: 8px;
+}
+
+/* ===== Cards (2 x 2) ===== */
+.dvd-freq-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+/* dvd-freq-card1 ... dvd-freq-card4 */
+.dvd-freq-cards > div {
+    background-color: #fff;
+    border: 1px solid rgba(92, 107, 122, 0.25);
+    border-radius: 12px;
+    padding: 24px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.dvd-freq-cards > div:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(11, 37, 69, 0.1);
+}
+
+.dvd-freq-card-title {
+    color: var(--cor-primaria);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.dvd-freq-card-description {
+    color: var(--cor-texto-secundario);
+    font-size: 1rem;
+    line-height: 1.6;
+}
