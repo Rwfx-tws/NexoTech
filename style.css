@@ -778,8 +778,75 @@ fieldset.campo-formulario .formulario-label {
     font-weight: 500;
     cursor: pointer;
 }
- 
- 
+
+
+/* Área de upload */
+.campo-formulario-upload-image {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Caixa de upload */
+.campo-formulario-upload-image > label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 72px;
+    padding: 12px;
+
+    background: #f8f9fc;
+    border: 1px dashed #aeb8c6;
+    border-radius: 8px;
+
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+/* Ícone */
+.upload-icon-image {
+    width: 38px;
+    height: 38px;
+    padding: 9px;
+
+    background: #e9eef6;
+    border-radius: 5px;
+
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Container dos textos */
+.campo-formulario-upload-image-textos {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    justify-content: center;
+}
+
+/* Título */
+.upload-titulo {
+    font-size: 13px;
+    font-weight: 600;
+    color: #102b4c;
+    line-height: 1.3;
+}
+
+/* Subtítulo */
+.upload-subtitulo {
+    font-size: 11px;
+    font-weight: 400;
+    color: #788394;
+    line-height: 1.3;
+}
+
+/* Input */
+.campo-formulario-upload-image input[type="file"] {
+    display: none;
+}
+
 /* ===== Botão enviar ===== */
 .btn-enviar {
     grid-column: 1 / -1;
