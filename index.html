@@ -57,7 +57,7 @@
             <div class="card2">
                 
                 <img src="imagens/escovadelimpesa.svg" alt="escova de limpesa icon" class="card-image">
-                <h2 class="card-title">Limpesa</h2>
+                <h2 class="card-title">Limpeza</h2>
                 <p class="card-description">Limpeza de hardware e software: remoção de poeira e de arquivos desnecessários.</p>
             </div>
 
@@ -179,22 +179,22 @@
                 <div class="formulario-orcamento">
 
                     <form action="#" method="post">
-                        <div class="campo-formulario">
+                        <div class="campo-formulario" class="c-f-nome">
                             <label for="nome" class="formulario-label">Nome:</label>
                             <input type="text" id="nome" name="nome" required placeholder="Seu nome">
                         </div>
 
-                        <div class="campo-formulario">
+                        <div class="campo-formulario" class="c-f-telefone">
                             <label for="telefone" class="formulario-label">Telefone com DDD</label>
                             <input type="tel" id="telefone" name="telefone" required placeholder="(00) 00000-0000">
                         </div>
 
-                        <div class="campo-formulario">
+                        <div class="campo-formulario" class="c-f-endereco">
                             <label for="endereco" class="formulario-label">Endereço</label>
                             <input type="text" id="endereco" name="endereco" required placeholder="Onde você precisa de atendimento?">
                         </div>
 
-                        <fieldset class="campo-formulario">
+                        <fieldset class="campo-formulario" class="c-f-aparelho">
                             <legend>Tipo de equipamento</legend>
 
                             <input type="radio" id="PC" name="aparelho" value="pc" required>
@@ -204,20 +204,21 @@
                             <label for="notebook" class="formulario-label">Notebook</label>
                         </fieldset>
 
-                        <div class="campo-formulario">
+                        <div class="campo-formulario" class="c-f-descricao">
                             <label for="problema" class="formulario-label">O que aconteceu?</label>
                             <textarea
                                 id="problema"
                                 name="problema"
                                 required
                                 placeholder="Conte qual é o equipamento e o problema que percebeu."
-                                rows="5"
-                                cols="40"
+                                rows="1"
+                                cols="10"
+                                maxlength="300"
                             ></textarea>
                         </div>
 
                         <div class="campo-formulario-upload-image">
-                            
+
                             <label for="foto-equipamento" class="formulario-label">
 
 
@@ -250,6 +251,5 @@
             </section>
         </section>
     </main>
-    
 </body>
 </html>
